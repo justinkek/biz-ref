@@ -9,7 +9,7 @@
 	"license": "MIT",
 	"repository": "justinkek/biz-ref",
 	"ai-plugin-sdk": {
-		"version": "0.15.0"
+		"version": "0.15.1"
 	},
 	"ships": [
 		"rules"
@@ -21,7 +21,11 @@
 		"before_tool": [
 			{
 				"script": "guard-biz-steps.sh",
-				"on": ["edit", "write", "multi_edit"]
+				"on": [
+					"edit",
+					"write",
+					"multi_edit"
+				]
 			}
 		]
 	}

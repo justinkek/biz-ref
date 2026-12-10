@@ -29,7 +29,7 @@ anything biz-ref printed earlier in this session.
 
 Before writing the validation steps for a piece of work, read:
 
-    /home/user/biz-ref/distributions/antigravity/sdk-rules/biz-steps.md
+    $HOME/.gemini/config/plugins/biz-ref/sdk-rules/biz-steps.md
 
 It states the one format they take: one scenario on the golden path, written
 in the first person, in what a person sees and does rather than in what the

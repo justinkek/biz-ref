@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+
+REPOSITORY="$(cd "$(dirname "$0")/.." && pwd)"
+BUILT="${BIZ_REF_BUILT:-$REPOSITORY/distributions}"
+GUARD="$BUILT/claude/hooks/guard-biz-steps.sh"
+RULES="$BUILT/claude/rules/biz-steps.md"
+
+pass=0
+fail=0
+
+verdict() {
+  jq --null-input --arg content "$1" \
+    '{tool_name:"Write",tool_input:{file_path:"/steps.md",content:$content}}' |
+    bash "$GUARD"
+}
+
+assert_refuses() {
+  local label="$1" content="$2"
+  if verdict "$content" | grep --quiet --fixed-strings '"deny"'; then
+    printf "  OK  %s\n" "$label"
+    pass=$((pass + 1))
+  else
+    printf "  KO  %s — the guard let it through\n" "$label"
+    fail=$((fail + 1))
+  fi
+}
+
+assert_allows() {
+  local label="$1" content="$2"
+  if verdict "$content" | grep --quiet --fixed-strings '"deny"'; then
+    printf "  KO  %s — the guard refused it for '%s'\n" "$label" \
+      "$(verdict "$content" | jq --raw-output '.hookSpecificOutput.permissionDecisionReason')"
+    fail=$((fail + 1))
+  else
+    printf "  OK  %s\n" "$label"
+    pass=$((pass + 1))
+  fi
+}
+
+assert_names() {
+  local label="$1" file="$2" needle="$3"
+  if grep --quiet --fixed-strings -e "$needle" "$file"; then
+    printf "  OK  %s\n" "$label"
+    pass=$((pass + 1))
+  else
+    printf "  KO  %s — no '%s' in %s\n" "$label" "$needle" "$file"
+    fail=$((fail + 1))
+  fi
+}
+
+GOLDEN='- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card for each subscription
+	- [ ] And each card shows the renewal date'
+
+DEFECT='- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes (bug)
+	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+
+printf "Test group: a scenario in the format passes\n"
+
+assert_allows "the golden path" "$GOLDEN"
+assert_allows "a defect, with its fix nested under the bug" "$DEFECT"
+assert_allows "prose carrying no steps" "Some notes about the work, naming no scenario."
+
+printf "\nTest group: one scenario to a piece of work\n"
+
+assert_refuses "a second actor line" "$GOLDEN
+- [ ] AaUser
+- [ ] Given I am signed out
+- [ ] When I open the dashboard
+- [ ] Then I see the sign-in page"
+
+printf "\nTest group: the clauses and their nesting\n"
+
+assert_refuses "a When before any Given" '- [ ] AaUser
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card'
+
+assert_refuses "a Then before any When" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] Then I see a summary card'
+
+assert_refuses "a Given nested under the actor" '- [ ] AaUser
+	- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card'
+
+assert_refuses "an And at the top level" "$GOLDEN
+- [ ] And each card shows the renewal date"
+
+assert_refuses "a checklist line opening on none of the keywords" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] Open the dashboard
+- [ ] Then I see a summary card'
+
+printf "\nTest group: the first person\n"
+
+assert_refuses "a clause naming the user" '- [ ] AaUser
+- [ ] Given the user has active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card'
+
+assert_refuses "a clause naming the system" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then the system returns a summary card'
+
+printf "\nTest group: a defect says what should happen instead\n"
+
+assert_refuses "a bug with no fix under it" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes (bug)'
+
+assert_refuses "an Instead of that is not marked (fix)" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes (bug)
+	- [ ] Instead of saving my changes'
+
+printf "\nTest group: a yes or no, not a judgement\n"
+
+assert_refuses "a Then settled by a judgement" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then the cards are clearly laid out'
+
+printf "\nTest group: the guard states none of the rules itself\n"
+
+assert_names "the rules carry the actor line" "$RULES" '- [ ] AaUser'
+assert_names "the guard points a refusal back at the rules" \
+  "$GUARD" '/biz-steps.md states'
+
+printf "\n%d passed, %d failed\n" "$pass" "$fail"
+[ "$fail" -eq 0 ]
