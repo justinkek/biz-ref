@@ -1,0 +1,16 @@
+{
+	"name": "biz-ref",
+	"interface": {
+		"displayName": "biz-ref",
+		"shortDescription": "One format for validation steps, and a guard that holds a write to it."
+	},
+	"plugins": [
+		{
+			"name": "biz-ref",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}

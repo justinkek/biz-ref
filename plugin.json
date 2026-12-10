@@ -1,0 +1,28 @@
+{
+	"name": "biz-ref",
+	"version": "0.1.0",
+	"description": "One format for validation steps, and a guard that holds a write to it.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "justinkek/biz-ref",
+	"ai-plugin-sdk": {
+		"version": "0.15.0"
+	},
+	"ships": [
+		"rules"
+	],
+	"hooks": {
+		"session_start": [
+			"load-rules.sh"
+		],
+		"before_tool": [
+			{
+				"script": "guard-biz-steps.sh",
+				"on": ["edit", "write", "multi_edit"]
+			}
+		]
+	}
+}

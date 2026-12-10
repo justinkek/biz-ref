@@ -1,0 +1,69 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/refresh.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/load-rules.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/mark-session-started.sh\""
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "Edit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/guard-biz-steps.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "MultiEdit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/guard-biz-steps.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/guard-biz-steps.sh\""
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/print-session-start-if-missed.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/biz-ref/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/biz-ref/distributions/claude-code-cloud/hooks/replay-notes.sh\""
+					}
+				]
+			}
+		]
+	}
+}

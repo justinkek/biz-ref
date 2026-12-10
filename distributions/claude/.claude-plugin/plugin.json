@@ -1,0 +1,10 @@
+{
+	"name": "biz-ref",
+	"version": "0.1.0",
+	"description": "One format for validation steps, and a guard that holds a write to it.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT"
+}

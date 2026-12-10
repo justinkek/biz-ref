@@ -1,0 +1,65 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/load-rules.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/mark-session-started.sh\""
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "Edit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-biz-steps.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "MultiEdit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-biz-steps.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-biz-steps.sh\""
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/note-a-new-version.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/print-session-start-if-missed.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/replay-notes.sh\""
+					}
+				]
+			}
+		]
+	}
+}

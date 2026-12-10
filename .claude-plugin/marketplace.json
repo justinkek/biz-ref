@@ -1,0 +1,15 @@
+{
+	"name": "biz-ref",
+	"description": "One format for validation steps, and a guard that holds a write to it.",
+	"owner": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"plugins": [
+		{
+			"name": "biz-ref",
+			"source": "./distributions/claude",
+			"description": "One format for validation steps, and a guard that holds a write to it."
+		}
+	]
+}
