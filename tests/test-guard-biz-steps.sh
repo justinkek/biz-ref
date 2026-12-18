@@ -122,6 +122,56 @@ assert_refuses "an Instead of that is not marked (fix)" '- [ ] AaUser
 - [ ] Then the app crashes (bug)
 	- [ ] Instead of saving my changes'
 
+assert_refuses "an Instead of under a Then that is not marked (bug)" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes
+	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+
+assert_refuses "an Instead of under a When" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+	- [ ] Instead of the cancel button (fix)
+- [ ] Then the app crashes (bug)
+	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+
+assert_refuses "a (bug) on a clause that is not a Then" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button (bug)
+- [ ] Then the app crashes (bug)
+	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+
+printf "\nTest group: the actor sits on its own line\n"
+
+assert_refuses "an actor line carrying a clause" '- [ ] AaUser, Given I have active subscriptions
+- [ ] Given I am signed in
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card'
+
+printf "\nTest group: the steps are the whole of the file\n"
+
+assert_allows "the steps under their own heading" "## Validation Steps
+
+$GOLDEN"
+
+assert_allows "a defect under its own heading" "## Replication/Validation Steps
+
+$DEFECT"
+
+for heading in "User Story" "Risks" "Complexity" "Implementation Notes"; do
+  assert_refuses "a $heading heading beside the steps" "## $heading
+
+Some words.
+
+## Validation Steps
+
+$GOLDEN"
+done
+
+assert_allows "one of those headings in prose carrying no steps" "## Risks
+
+Some notes about the work, naming no scenario."
+
 printf "\nTest group: a yes or no, not a judgement\n"
 
 assert_refuses "a Then settled by a judgement" '- [ ] AaUser
@@ -132,6 +182,11 @@ assert_refuses "a Then settled by a judgement" '- [ ] AaUser
 printf "\nTest group: the guard states none of the rules itself\n"
 
 assert_names "the rules carry the actor line" "$RULES" '- [ ] AaUser'
+assert_names "the rules carry the heading" "$RULES" '## Validation Steps'
+assert_names "the rules carry a defect's heading" "$RULES" '## Replication/Validation Steps'
+assert_names "the rules carry the heading for work boxed by its duration" "$RULES" '## Expected Outcome'
+assert_names "the rules name the headings never added" "$RULES" '## User Story'
+assert_names "the rules cover steps that are already there" "$RULES" '## Steps that are already there'
 assert_names "the guard points a refusal back at the rules" \
   "$GUARD" '/biz-steps.md states'
 
