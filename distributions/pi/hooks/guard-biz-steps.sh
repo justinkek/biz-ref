@@ -37,8 +37,20 @@ $written
 EOF
 [ "$is_steps" -eq 1 ] || exit 0
 
+# The steps are the whole of the file, so these headings never sit beside them.
+while IFS= read -r line; do
+  case "$line" in
+  "## User Story"* | "## Risks"* | "## Complexity"* | "## Implementation Notes"*)
+    refuse "$line" "is a heading the steps are never written beside"
+    ;;
+  esac
+done <<EOF
+$written
+EOF
+
 actors=0
 clause=""
+then_is_bug=0
 bug_line=""
 bug_answered=0
 
@@ -89,6 +101,9 @@ while IFS= read -r line; do
 
   case "$word" in
   AaUser)
+    rest="${line#*- \[ \] AaUser}"
+    [ -z "${rest//[[:space:]]/}" ] ||
+      refuse "$line" "carries more than the actor, and AaUser sits on its own line"
     actors=$((actors + 1))
     [ "$actors" -gt 1 ] && refuse "$line" "opens a second scenario, and one piece of work carries one"
     clause="AaUser"
@@ -107,6 +122,7 @@ while IFS= read -r line; do
     [ "$clause" = "When" ] || [ "$clause" = "Then" ] ||
       refuse "$line" "follows ${clause:-nothing}, and Then follows When"
     clause="Then"
+    then_is_bug=0
     ;;
   esac
 
@@ -120,16 +136,23 @@ while IFS= read -r line; do
   # A defect states what happens today and what should happen instead.
   case "$line" in
   *"(bug)"*)
-    bug_line="$line"
-    bug_answered=0
+    if [ "$word" = "Then" ]; then
+      bug_line="$line"
+      bug_answered=0
+      then_is_bug=1
+    else
+      refuse "$line" "is marked (bug), and only a Then says what happens today"
+    fi
     ;;
-  *"Instead of"*)
+  esac
+  if [ "$word" = "Instead of" ]; then
     case "$line" in
     *"(fix)"*) bug_answered=1 ;;
     *) refuse "$line" "states what should happen instead without marking it (fix)" ;;
     esac
-    ;;
-  esac
+    [ "$clause" = "Then" ] && [ "$then_is_bug" -eq 1 ] ||
+      refuse "$line" "answers no Then marked (bug), and Instead of is nested under one"
+  fi
 
   # A Then, and an And under one, is a yes or no two people answer alike.
   case "$word" in

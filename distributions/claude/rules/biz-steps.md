@@ -10,6 +10,17 @@ Write them to `.biz-steps/<name>.md`, one file per piece of work.
 
 ## The shape
 
+The file carries one heading, and the steps sit under it:
+
+```
+## Validation Steps
+```
+
+Never add `## User Story`, `## Risks`, `## Complexity`,
+`## Implementation Notes`, or any other heading. The title carries the
+outcome and the steps carry what it is accepted against, so a user story
+adds nothing to them.
+
 One scenario, as a checklist. `AaUser` on its own line, then `Given`, `When`
 and `Then` at the same level as `AaUser`, and an `And` nested one level under
 the clause it belongs to:
@@ -26,7 +37,9 @@ The first person throughout: `I open`, not `the user opens`.
 
 ## A defect
 
-The same shape, with two additions: the `Then` carries `(bug)` and states
+The heading is `## Replication/Validation Steps`, and under it sits one
+scenario that reproduces the defect and states the fix. The same shape, with
+two additions: the `Then` carries `(bug)` and states
 what happens today, and an `Instead of` nested under it carries `(fix)` and
 states what should happen:
 
@@ -38,13 +51,20 @@ states what should happen:
 	- [ ] Instead of saving my changes and showing a confirmation (fix)
 ```
 
+`(bug)` goes on the `Then` and nowhere else, and an `Instead of` is only ever
+nested under a `Then` that carries it. Everything below about the golden path
+and about what a clause may name holds for a defect too.
+
 ## Work with no user-facing outcome
 
 Work boxed by its duration rather than its result carries an expected
-outcome instead: numbered items saying what the time should produce. No
-scenario, no `AaUser`.
+outcome instead, under the heading `## Expected Outcome`: numbered items
+saying what the time should produce, never how it is spent. No scenario, no
+`AaUser`.
 
 ```
+## Expected Outcome
+
 1. A written comparison of the three queue libraries
 2. A recommendation, with the reason it wins
 ```
@@ -66,6 +86,10 @@ Wrong - three journeys on one piece of work:
 - [ ] Given I pressed "Trouble signing in?"
 - [ ] When I reach the fallback sign-in screen
 - [ ] Then I see a user code and instructions
+- [ ] AaUser
+- [ ] Given the fallback screen is showing a user code
+- [ ] When I enter the code on the website
+- [ ] Then the TV transitions to the home screen
 ```
 
 Right - the golden path, with the fallback split out:
@@ -116,23 +140,53 @@ None of these belongs in a clause:
 The name of a format a person writes or reads - markdown, CSV, a calendar
 invitation - is something they see, not a library, and it stays in the clause.
 
+What turns up about how to build the work while the steps are being written -
+which API to call, which approach to take - is not a validation step, and
+stays out of the file. The steps say that I see a filtered list, never how the
+list is filtered.
+
 ## The title
 
 The outcome, not an instruction to build it: "Agents understand validation
 steps", not "Teach agents to write validation steps". For a defect, the
-defect: "App crashes on save", not "Fix the crash when saving".
+defect: "App crashes on save", not "Fix the crash when saving". For work
+boxed by its duration, the duration then the topic: `[duration] topic`.
+
+Keep it succinct.
+
+## Steps that are already there
+
+When the file already holds steps, read them before writing. Steps a person
+wrote are not reworded unasked:
+
+1. Leave what is there unchanged.
+2. Draft the steps this file would have, to every rule here.
+3. Offer the draft whole, quoted rather than summarised, since a summary is a
+   draft nobody can accept.
+
+When the person's own words already say what changes, make that change and
+ask nothing. Their words cover a change when acting on them has one reading:
+"move the second scenario out" says that scenario leaves the file, and "have
+a look at the second scenario" names no change at all. A change their words
+are silent on is still not made unasked.
 
 ## Before it is done
 
-1. One scenario, on the golden path, with `AaUser` on its own line.
-2. Every `When` is something a person can do on a surface they reach. A
+1. One heading, the one this kind of work takes, and no other.
+2. One scenario, on the golden path, in the first person, with `AaUser` on its
+   own line.
+3. No clause names anything from the list above. Read each one against it.
+4. A defect's `Then` carries `(bug)`, with an `Instead of ... (fix)` nested
+   under it.
+5. An expected outcome says what the time should produce, not how.
+6. Every `When` is something a person can do on a surface they reach. A
    command only an agent runs fails this, whether or not it names anything
    from the list above.
-3. Every `And` under a `Then` adds only what I see after that same `When`.
+7. Every `And` under a `Then` adds only what I see after that same `When`.
    One that needs its own action, surface or state is a second scenario and is
    split out - and that holds when the change is only implied: "in both
    themes" needs a theme switched, "on the full page" needs that page opened.
-4. Every `Then` and every `And` under it is a yes or no two people answer
+8. Every `Then` and every `And` under it is a yes or no two people answer
    alike. A judgement word such as "clearly" or "nicely" fails it.
-5. An `And` under a `Given` or a `When` adds a precondition or a step to that
+9. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
