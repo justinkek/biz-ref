@@ -1,6 +1,6 @@
 {
 	"name": "biz-ref",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "One format for validation steps, and a guard that holds a write to it.",
 	"displayName": "biz-ref",
 	"author": {

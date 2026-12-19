@@ -187,6 +187,14 @@ assert_names "the rules carry a defect's heading" "$RULES" '## Replication/Valid
 assert_names "the rules carry the heading for work boxed by its duration" "$RULES" '## Expected Outcome'
 assert_names "the rules name the headings never added" "$RULES" '## User Story'
 assert_names "the rules cover steps that are already there" "$RULES" '## Steps that are already there'
+assert_names "the rules carry a user-facing title as a short user story" "$RULES" \
+  '"AaUser, on the View menu, I can fold and unfold columns"'
+assert_names "the rules keep the outcome as the title of work no person uses" "$RULES" \
+  'the outcome, not an instruction to build it'
+assert_names "the rules write a title's area as a bracketed prefix" "$RULES" \
+  '"[Settings] AaUser, on the profile page, I can change my display'
+assert_names "the rules turn down a title's area written before a colon" "$RULES" \
+  'not "Settings: AaUser, on the profile page, I can change my display'
 assert_names "the guard points a refusal back at the rules" \
   "$GUARD" '/biz-steps.md states'
 
