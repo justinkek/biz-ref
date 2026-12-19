@@ -105,6 +105,12 @@ thing, and the steps below say when it is the right one.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Claude Code, in the cloud
+
+
 The hooks read the file every time they run, so a change takes effect at once,
 and the reload skill prints with the new value.
 

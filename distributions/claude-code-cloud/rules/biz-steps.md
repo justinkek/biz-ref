@@ -18,7 +18,7 @@ The file carries one heading, and the steps sit under it:
 
 Never add `## User Story`, `## Risks`, `## Complexity`,
 `## Implementation Notes`, or any other heading. The title carries the
-outcome and the steps carry what it is accepted against, so a user story
+summary and the steps carry what it is accepted against, so a user story
 adds nothing to them.
 
 One scenario, as a checklist. `AaUser` on its own line, then `Given`, `When`
@@ -147,10 +147,19 @@ list is filtered.
 
 ## The title
 
-The outcome, not an instruction to build it: "Agents understand validation
+A user-facing feature's title is a short user story:
+`AaUser, on <where the person is>, I can <what they can do>`, as in "AaUser,
+on the View menu, I can fold and unfold columns". It is a quick summary, not a
+copy of the steps, so a minor detail such as a wording tweak is left out of it.
+
+Work that is not user-facing (tech, developer experience, internal) takes the
+outcome, not an instruction to build it: "Agents understand validation
 steps", not "Teach agents to write validation steps". For a defect, the
 defect: "App crashes on save", not "Fix the crash when saving". For work
 boxed by its duration, the duration then the topic: `[duration] topic`.
+
+A title carries no area: not "Menu: ..." and not a "[Menu] ..." prefix. The
+area goes in the work's labels instead.
 
 Keep it succinct.
 
@@ -190,3 +199,6 @@ are silent on is still not made unasked.
    alike. A judgement word such as "clearly" or "nicely" fails it.
 9. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
+10. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
+    I can <what>`, other work keeps its outcome, a defect its defect, boxed
+    work `[duration] topic`, and none opens with an area.

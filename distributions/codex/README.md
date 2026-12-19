@@ -4,6 +4,8 @@
 
 ## Installing
 
+### Codex
+
 (audience: agents) Run the two commands below and stop. Do not clone this
 repository, do not copy any file into place, and do not edit any config file:
 those two commands are the whole install, and `/plugins` in the command line or
@@ -36,6 +38,8 @@ Two things send you back to that screen:
 
 ## Updating
 
+### Codex
+
     codex plugin marketplace upgrade biz-ref
     codex plugin add biz-ref@biz-ref
 
@@ -47,6 +51,8 @@ of them until you trust them again: `/hooks` in the command line, or Settings,
 then Hooks, then Plugin in the desktop app. Then start again.
 
 ## Uninstalling
+
+### Codex
 
     codex plugin remove biz-ref@biz-ref
 

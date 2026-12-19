@@ -23,6 +23,12 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Pi
+
+
     pi update git:github.com/justinkek/biz-ref
 
 ## Note

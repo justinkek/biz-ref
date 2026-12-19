@@ -23,6 +23,12 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Claude Code, in the cloud
+
+
 Installed by the Cloud Session Install Script from
 🔗 [the install instructions](https://github.com/justinkek/biz-ref/blob/main/INSTALL.md), where the checkout lives at
 `/opt/biz-ref` inside the container.

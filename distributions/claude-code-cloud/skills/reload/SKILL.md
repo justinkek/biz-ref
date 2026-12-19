@@ -11,6 +11,12 @@ read off disk.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Claude Code, in the cloud
+
+
     printf '{}' | /opt/biz-ref/distributions/claude-code-cloud/hooks/load-rules.sh
 
 The container is rebuilt for every session, so a setting written to the file

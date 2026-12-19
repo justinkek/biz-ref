@@ -23,6 +23,12 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Antigravity
+
+
     git clone --depth 1 https://github.com/justinkek/biz-ref "${TMPDIR:-/tmp}/biz-ref-install"
     mv "${TMPDIR:-/tmp}/biz-ref-install/distributions/antigravity" "${TMPDIR:-/tmp}/biz-ref-install/biz-ref"
     agy plugin uninstall biz-ref

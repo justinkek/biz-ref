@@ -21,6 +21,12 @@ it goes when the session ends.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Pi
+
+
     pi remove git:github.com/justinkek/biz-ref
 
     rm -rf ~/.biz-ref

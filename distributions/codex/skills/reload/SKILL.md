@@ -11,6 +11,12 @@ read off disk.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Codex
+
+
     printf '{}' | "$(codex plugin list | sed -n 's/.*\(\/.*biz-ref\/[0-9.]*\).*/\1/p' | head -1)/hooks/load-rules.sh"
 
 If that prints nothing, take the plugin root from the line

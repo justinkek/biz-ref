@@ -11,6 +11,12 @@ read off disk.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Pi
+
+
 The path is inside the checkout the Pi extension loads, so find the file and run
 it:
 
