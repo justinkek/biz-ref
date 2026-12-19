@@ -5,7 +5,7 @@ description: Print what biz-ref puts into a session at its start, when nothing p
 
 # Reloading biz-ref
 
-Rendered from biz-ref 0.2.0. Say that version when asked which one
+Rendered from biz-ref 0.3.1. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 

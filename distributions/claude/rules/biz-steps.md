@@ -148,13 +148,13 @@ list is filtered.
 ## The title
 
 A user-facing feature's title is a short user story:
-`AaUser, on <where the person is>, I can <what they can do>`, as in "AaUser,
-on the View menu, I can fold and unfold columns". It is a quick summary, not a
-copy of the steps, so a minor detail such as a wording tweak is left out of it.
+`AaUser, on <where the person is>, I can <what they can do>`, as in
+"AaUser, on the View menu, I can fold and unfold columns". It is a quick
+summary, not a copy of the steps, so a minor detail such as a wording tweak is left out of it.
 
-Work that is not user-facing (tech, developer experience, internal) takes the
-outcome, not an instruction to build it: "Agents understand validation
-steps", not "Teach agents to write validation steps". For a defect, the
+Work that is not user-facing (tech, developer experience, internal) takes
+the outcome, not an instruction to build it: "Agents understand
+validation steps", not "Teach agents to write validation steps". For a defect, the
 defect: "App crashes on save", not "Fix the crash when saving". For work
 boxed by its duration, the duration then the topic: `[duration] topic`.
 
