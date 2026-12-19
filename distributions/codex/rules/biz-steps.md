@@ -17,9 +17,9 @@ The file carries one heading, and the steps sit under it:
 ```
 
 Never add `## User Story`, `## Risks`, `## Complexity`,
-`## Implementation Notes`, or any other heading. The title carries the
-outcome and the steps carry what it is accepted against, so a user story
-adds nothing to them.
+`## Implementation Notes`, or any other heading. The title says what the
+work gives and the steps carry what it is accepted against, so a user story
+written out under a heading adds nothing to them.
 
 One scenario, as a checklist. `AaUser` on its own line, then `Given`, `When`
 and `Then` at the same level as `AaUser`, and an `And` nested one level under
@@ -147,10 +147,28 @@ list is filtered.
 
 ## The title
 
-The outcome, not an instruction to build it: "Agents understand validation
-steps", not "Teach agents to write validation steps". For a defect, the
-defect: "App crashes on save", not "Fix the crash when saving". For work
-boxed by its duration, the duration then the topic: `[duration] topic`.
+For a feature a person uses, a short user story that names where I am and
+what I can do there:
+"AaUser, on the View menu, I can fold and unfold columns", not "Add column
+folding to the View menu".
+
+It is a quick summary, not a copy of the steps. Leave out a minor detail such
+as a change of wording: "AaUser, on the profile page, I can change my display
+name", not "AaUser, on the profile page, I can press Edit, type a new display
+name, press the renamed Save changes button and see a confirmation".
+
+For work no person uses directly - technical work, developer experience,
+internal work - the outcome, not an instruction to build it: "Agents
+understand validation steps", not "Teach agents to write validation steps".
+
+For a defect, the defect: "App crashes on save", not "Fix the crash when
+saving". For work boxed by its duration, the duration then the topic:
+`[duration] topic`.
+
+When a title needs its area named, write the area as a prefix in square
+brackets: "[Settings] AaUser, on the profile page, I can change my display
+name", not "Settings: AaUser, on the profile page, I can change my display
+name".
 
 Keep it succinct.
 
