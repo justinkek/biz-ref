@@ -4,6 +4,8 @@
 
 ## Installing
 
+### Pi
+
     pi install git:github.com/justinkek/biz-ref
 
 The extension runs the plugin's hooks: the session start ones when the first
@@ -12,9 +14,13 @@ stop ones when a turn ends.
 
 ## Updating
 
+### Pi
+
     pi update git:github.com/justinkek/biz-ref
 
 ## Uninstalling
+
+### Pi
 
     pi remove git:github.com/justinkek/biz-ref
 

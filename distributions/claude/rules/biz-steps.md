@@ -17,9 +17,9 @@ The file carries one heading, and the steps sit under it:
 ```
 
 Never add `## User Story`, `## Risks`, `## Complexity`,
-`## Implementation Notes`, or any other heading. The title says what the
-work gives and the steps carry what it is accepted against, so a user story
-written out under a heading adds nothing to them.
+`## Implementation Notes`, or any other heading. The title carries the
+summary and the steps carry what it is accepted against, so a user story
+adds nothing to them.
 
 One scenario, as a checklist. `AaUser` on its own line, then `Given`, `When`
 and `Then` at the same level as `AaUser`, and an `And` nested one level under
@@ -147,28 +147,19 @@ list is filtered.
 
 ## The title
 
-For a feature a person uses, a short user story that names where I am and
-what I can do there:
-"AaUser, on the View menu, I can fold and unfold columns", not "Add column
-folding to the View menu".
+A user-facing feature's title is a short user story:
+`AaUser, on <where the person is>, I can <what they can do>`, as in
+"AaUser, on the View menu, I can fold and unfold columns". It is a quick
+summary, not a copy of the steps, so a minor detail such as a wording tweak is left out of it.
 
-It is a quick summary, not a copy of the steps. Leave out a minor detail such
-as a change of wording: "AaUser, on the profile page, I can change my display
-name", not "AaUser, on the profile page, I can press Edit, type a new display
-name, press the renamed Save changes button and see a confirmation".
+Work that is not user-facing (tech, developer experience, internal) takes
+the outcome, not an instruction to build it: "Agents understand
+validation steps", not "Teach agents to write validation steps". For a defect, the
+defect: "App crashes on save", not "Fix the crash when saving". For work
+boxed by its duration, the duration then the topic: `[duration] topic`.
 
-For work no person uses directly - technical work, developer experience,
-internal work - the outcome, not an instruction to build it: "Agents
-understand validation steps", not "Teach agents to write validation steps".
-
-For a defect, the defect: "App crashes on save", not "Fix the crash when
-saving". For work boxed by its duration, the duration then the topic:
-`[duration] topic`.
-
-When a title needs its area named, write the area as a prefix in square
-brackets: "[Settings] AaUser, on the profile page, I can change my display
-name", not "Settings: AaUser, on the profile page, I can change my display
-name".
+A title carries no area: not "Menu: ..." and not a "[Menu] ..." prefix. The
+area goes in the work's labels instead.
 
 Keep it succinct.
 
@@ -208,3 +199,6 @@ are silent on is still not made unasked.
    alike. A judgement word such as "clearly" or "nicely" fails it.
 9. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
+10. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
+    I can <what>`, other work keeps its outcome, a defect its defect, boxed
+    work `[duration] topic`, and none opens with an area.

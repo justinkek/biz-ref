@@ -105,13 +105,19 @@ thing, and the steps below say when it is the right one.
 
 ## The steps for this install
 
+One install serves several clients. Read the signatures, then follow the
+steps under the one that matches.
+
+### Antigravity
+
+
 The hooks read the file every time they run, so a change takes effect at once.
 Whatever this session was given at its start was given with the old value, so
 run the reload skill to be given it again with the new one.
 
 ## Note
 
-Rendered from biz-ref 0.3.0. Say that version when asked which one is
+Rendered from biz-ref 0.3.1. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

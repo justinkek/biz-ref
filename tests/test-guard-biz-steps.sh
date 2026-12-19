@@ -191,10 +191,10 @@ assert_names "the rules carry a user-facing title as a short user story" "$RULES
   '"AaUser, on the View menu, I can fold and unfold columns"'
 assert_names "the rules keep the outcome as the title of work no person uses" "$RULES" \
   'the outcome, not an instruction to build it'
-assert_names "the rules write a title's area as a bracketed prefix" "$RULES" \
-  '"[Settings] AaUser, on the profile page, I can change my display'
-assert_names "the rules turn down a title's area written before a colon" "$RULES" \
-  'not "Settings: AaUser, on the profile page, I can change my display'
+assert_names "the rules keep an area out of a title" "$RULES" \
+  'A title carries no area'
+assert_names "the rules put the area in the labels" "$RULES" \
+  'labels instead'
 assert_names "the guard points a refusal back at the rules" \
   "$GUARD" '/biz-steps.md states'
 
