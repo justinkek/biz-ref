@@ -33,6 +33,20 @@ the clause it belongs to:
 	- [ ] And each card shows the renewal date
 ```
 
+With more than one `When`, each `Then` is nested one level under the `When` it
+answers, and an `And` one level under its `Then`, so it reads which action each
+outcome belongs to:
+
+```
+- [ ] AaUser
+- [ ] Given I have a paused subscription
+- [ ] When I resume it
+	- [ ] Then I see it under Active
+		- [ ] And I see its next renewal date
+- [ ] When I pause it again
+	- [ ] Then I see it under Paused
+```
+
 The first person throughout: `I open`, not `the user opens`.
 
 ## A defect
@@ -193,18 +207,20 @@ are silent on is still not made unasked.
 4. A defect's `Then` carries `**(bug)**`, with an `Instead of ... **(fix)**` nested
    under it.
 5. An expected outcome says what the time should produce, not how.
-6. Every `When` is something a person can do on a surface they reach. A
+6. With more than one `When`, every `Then` is nested under its own. With one
+   `When`, the `Then` stays level with it.
+7. Every `When` is something a person can do on a surface they reach. A
    command only an agent runs fails this, whether or not it names anything
    from the list above.
-7. Every `And` under a `Then` adds only what I see after that same `When`.
+8. Every `And` under a `Then` adds only what I see after that same `When`.
    One that needs its own action, surface or state is a second scenario and is
    split out - and that holds when the change is only implied: "in both
    themes" needs a theme switched, "on the full page" needs that page opened.
-8. Every `Then` and every `And` under it is a yes or no two people answer
+9. Every `Then` and every `And` under it is a yes or no two people answer
    alike. A judgement word such as "clearly" or "nicely" fails it.
-9. An `And` under a `Given` or a `When` adds a precondition or a step to that
+10. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
-10. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
+11. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
     I can <what>`, other work keeps its outcome, a user-facing
     defect's is `AaUser, on <where>, I see <what should happen>`, any other
     defect keeps its defect, boxed work `[duration] topic`, and none opens with an area.
