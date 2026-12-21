@@ -39,19 +39,19 @@ The first person throughout: `I open`, not `the user opens`.
 
 The heading is `## Replication/Validation Steps`, and under it sits one
 scenario that reproduces the defect and states the fix. The same shape, with
-two additions: the `Then` carries `(bug)` and states
-what happens today, and an `Instead of` nested under it carries `(fix)` and
+two additions: the `Then` carries a bold `**(bug)**` and states
+what happens today, and an `Instead of` nested under it carries a bold `**(fix)**` and
 states what should happen:
 
 ```
 - [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
-- [ ] Then the app crashes (bug)
-	- [ ] Instead of saving my changes and showing a confirmation (fix)
+- [ ] Then the app crashes **(bug)**
+	- [ ] Instead of saving my changes and showing a confirmation **(fix)**
 ```
 
-`(bug)` goes on the `Then` and nowhere else, and an `Instead of` is only ever
+`**(bug)**` goes on the `Then` and nowhere else, and an `Instead of` is only ever
 nested under a `Then` that carries it. Everything below about the golden path
 and about what a clause may name holds for a defect too.
 
@@ -154,9 +154,14 @@ summary, not a copy of the steps, so a minor detail such as a wording tweak is l
 
 Work that is not user-facing (tech, developer experience, internal) takes
 the outcome, not an instruction to build it: "Agents understand
-validation steps", not "Teach agents to write validation steps". For a defect, the
-defect: "App crashes on save", not "Fix the crash when saving". For work
+validation steps", not "Teach agents to write validation steps". For work
 boxed by its duration, the duration then the topic: `[duration] topic`.
+
+A user-facing defect's title is a short user story too, saying what the person
+should see once it is fixed: `AaUser, on <where the person is>, I see <what
+should happen>`, as in "AaUser, on a notes page, I see the text stay where it
+is while I select it". A defect that is not user-facing keeps the defect as its
+title: "Nightly import skips the last row", not "Fix the import".
 
 A title carries no area: not "Menu: ..." and not a "[Menu] ..." prefix. The
 area goes in the work's labels instead.
@@ -185,7 +190,7 @@ are silent on is still not made unasked.
 2. One scenario, on the golden path, in the first person, with `AaUser` on its
    own line.
 3. No clause names anything from the list above. Read each one against it.
-4. A defect's `Then` carries `(bug)`, with an `Instead of ... (fix)` nested
+4. A defect's `Then` carries `**(bug)**`, with an `Instead of ... **(fix)**` nested
    under it.
 5. An expected outcome says what the time should produce, not how.
 6. Every `When` is something a person can do on a surface they reach. A
@@ -200,5 +205,6 @@ are silent on is still not made unasked.
 9. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
 10. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
-    I can <what>`, other work keeps its outcome, a defect its defect, boxed
-    work `[duration] topic`, and none opens with an area.
+    I can <what>`, other work keeps its outcome, a user-facing
+    defect's is `AaUser, on <where>, I see <what should happen>`, any other
+    defect keeps its defect, boxed work `[duration] topic`, and none opens with an area.

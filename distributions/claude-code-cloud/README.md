@@ -4,8 +4,6 @@
 
 ## Installing
 
-### Claude Code, in the cloud
-
 A cloud session resolves no marketplace, so the marketplace install does not work. There are two ways to install it there. An agent asks which of the two you want before doing anything:
 
 ### Every session
@@ -45,8 +43,6 @@ fi
 
 ## Updating
 
-### Claude Code, in the cloud
-
 Installed by the Cloud Session Install Script from
 🔗 [the install instructions](https://github.com/justinkek/biz-ref/blob/main/INSTALL.md), where the checkout lives at
 `/opt/biz-ref` inside the container.
@@ -73,8 +69,6 @@ disk are already the new ones, and an agent reads them there.
 
 ## Trying a branch
 
-### Claude Code, in the cloud
-
 Install a branch or a tag in place of the released version by naming it on the
 clone in the install script:
 
@@ -85,8 +79,6 @@ A new session rebuilds the container, so nothing is left of the branch once the
 script no longer names it.
 
 ## Uninstalling
-
-### Claude Code, in the cloud
 
 Clear the Setup script field of your cloud environment, and start a new session.
 The container is rebuilt without it, and nothing of the old one is left.

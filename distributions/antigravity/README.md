@@ -4,8 +4,6 @@
 
 ## Installing
 
-### Antigravity
-
     git clone --depth 1 https://github.com/justinkek/biz-ref "${TMPDIR:-/tmp}/biz-ref-install"
     mv "${TMPDIR:-/tmp}/biz-ref-install/distributions/antigravity" "${TMPDIR:-/tmp}/biz-ref-install/biz-ref"
     agy plugin install "${TMPDIR:-/tmp}/biz-ref-install/biz-ref"
@@ -31,8 +29,6 @@ so the skills are all that reaches a session.
 
 ## Updating
 
-### Antigravity
-
     git clone --depth 1 https://github.com/justinkek/biz-ref "${TMPDIR:-/tmp}/biz-ref-install"
     mv "${TMPDIR:-/tmp}/biz-ref-install/distributions/antigravity" "${TMPDIR:-/tmp}/biz-ref-install/biz-ref"
     agy plugin uninstall biz-ref
@@ -52,8 +48,6 @@ conversation to be given the new copy.
 
 ## Trying a branch
 
-### Antigravity
-
 Install a branch or a tag in place of the released version by naming it on the
 clone, and otherwise following the install steps above:
 
@@ -64,8 +58,6 @@ Your settings live in `~/.biz-ref` and neither the install nor the update touche
 them.
 
 ## Uninstalling
-
-### Antigravity
 
     agy plugin uninstall biz-ref
     rm -rf ~/.biz-ref
