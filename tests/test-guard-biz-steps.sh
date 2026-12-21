@@ -57,13 +57,20 @@ GOLDEN='- [ ] AaUser
 DEFECT='- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
+- [ ] Then the app crashes **(bug)**
+	- [ ] Instead of saving my changes and showing a confirmation **(fix)**'
+
+DEFECT_PLAIN='- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
 - [ ] Then the app crashes (bug)
 	- [ ] Instead of saving my changes and showing a confirmation (fix)'
 
 printf "Test group: a scenario in the format passes\n"
 
 assert_allows "the golden path" "$GOLDEN"
-assert_allows "a defect, with its fix nested under the bug" "$DEFECT"
+assert_allows "a defect, with its fix nested under the bug, both in bold" "$DEFECT"
+assert_allows "a defect with the plain marks older pages carry" "$DEFECT_PLAIN"
 assert_allows "prose carrying no steps" "Some notes about the work, naming no scenario."
 
 printf "\nTest group: one scenario to a piece of work\n"
@@ -115,6 +122,23 @@ assert_refuses "a bug with no fix under it" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
 - [ ] Then the app crashes (bug)'
+
+assert_refuses "a bold bug with no fix under it" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes **(bug)**'
+
+assert_refuses "a bold Instead of with no (fix) in it" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes **(bug)**
+	- [ ] Instead of saving my changes **(fixed)**'
+
+assert_refuses "a bold (bug) on a clause that is not a Then" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button **(bug)**
+- [ ] Then the app crashes **(bug)**
+	- [ ] Instead of saving my changes **(fix)**'
 
 assert_refuses "an Instead of that is not marked (fix)" '- [ ] AaUser
 - [ ] Given I am on the settings page
@@ -191,6 +215,12 @@ assert_names "the rules carry a user-facing title as a short user story" "$RULES
   '"AaUser, on the View menu, I can fold and unfold columns"'
 assert_names "the rules keep the outcome as the title of work no person uses" "$RULES" \
   'the outcome, not an instruction to build it'
+assert_names "the rules write a defect's marks in bold" "$RULES" '**(bug)**'
+assert_names "the rules write the fix's mark in bold" "$RULES" '**(fix)**'
+assert_names "the rules title a user-facing defect as a short user story" "$RULES" \
+  'AaUser, on <where the person is>, I see'
+assert_names "the rules keep the defect as the title of one no person sees" "$RULES" \
+  'Nightly import skips the last row'
 assert_names "the rules keep an area out of a title" "$RULES" \
   'A title carries no area'
 assert_names "the rules put the area in the labels" "$RULES" \

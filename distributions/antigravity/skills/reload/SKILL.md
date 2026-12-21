@@ -5,17 +5,11 @@ description: Print what biz-ref puts into a session at its start, when nothing p
 
 # Reloading biz-ref
 
-Rendered from biz-ref 0.3.1. Say that version when asked which one
+Rendered from biz-ref 0.3.2. Say that version when asked which one
 is installed, and say it is the version this file was built from rather than one
 read off disk.
 
 ## The steps for this install
-
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
 
     printf '{}' | bash ~/.gemini/config/plugins/biz-ref/hooks/load-rules.sh
 

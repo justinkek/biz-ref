@@ -1,6 +1,6 @@
 {
 	"name": "biz-ref",
-	"version": "0.3.1",
+	"version": "0.3.2",
 	"description": "One format for validation steps, and a guard that holds a write to it.",
 	"author": {
 		"name": "Justin Kek",
