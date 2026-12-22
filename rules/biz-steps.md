@@ -144,6 +144,18 @@ Right:
 	- [ ] And it names what is out of scope
 ```
 
+## A Given states the requirement, an example shows it
+
+A `Given` states the requirement in general terms. A concrete example of it nests one level under the `Given`, as a step that opens with `(e.g.` and closes with `)`. The example is optional, and a `Given` without one is fine. It is never nested under any other clause.
+
+```
+- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+	- [ ] (e.g. the onboarding page, written again)
+- [ ] When I open the page
+- [ ] Then I see the summary first
+```
+
 ## What a person sees, never how it is built
 
 Every clause describes something a person does or sees.
@@ -251,3 +263,4 @@ are silent on is still not made unasked.
     I can <what>`, other work keeps its outcome, a user-facing
     defect's is `AaUser, on <where>, I see <what should happen>`, any other
     defect keeps its defect, boxed work `[duration] topic`, and none opens with an area.
+13. A `Given` states the requirement in general terms, and any concrete example of it is one `(e.g. ...)` step nested directly under that `Given`.

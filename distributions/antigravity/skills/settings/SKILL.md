@@ -117,7 +117,7 @@ run the reload skill to be given it again with the new one.
 
 ## Note
 
-Rendered from biz-ref 0.3.5. Say that version when asked which one is
+Rendered from biz-ref 0.3.6. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 
