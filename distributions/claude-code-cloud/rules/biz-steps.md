@@ -123,6 +123,27 @@ Right - the golden path, with the fallback split out:
 Where the subject is two-sided by nature - create and delete, open and
 close - both sides are the golden path, and neither is split out.
 
+## One requirement to a line
+
+Each line holds one requirement. A line that joins several - a list such as "A, B and C", or "X and Y" naming two things to see - is split into one `And` each, nested under the clause they extend. The guard refuses a line holding a comma-separated list of three or more items and leaves a plain "and" to the reader.
+
+Wrong:
+
+```
+- [ ] Then I see a summary of the note
+	- [ ] And it names the value for the user and for the business, the budget and what is out of scope
+```
+
+Right:
+
+```
+- [ ] Then I see a summary of the note
+	- [ ] And it names the value and target for the user
+	- [ ] And it names the value and target for the business
+	- [ ] And it names the budget
+	- [ ] And it names what is out of scope
+```
+
 ## What a person sees, never how it is built
 
 Every clause describes something a person does or sees.
@@ -225,7 +246,8 @@ are silent on is still not made unasked.
    alike. A judgement word such as "clearly" or "nicely" fails it.
 10. An `And` under a `Given` or a `When` adds a precondition or a step to that
    clause, and is held to that clause's checks instead.
-11. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
+11. Each line holds one requirement, and a list is split into one `And` each.
+12. The title matches its kind: a user-facing feature's is `AaUser, on <where>,
     I can <what>`, other work keeps its outcome, a user-facing
     defect's is `AaUser, on <where>, I see <what should happen>`, any other
     defect keeps its defect, boxed work `[duration] topic`, and none opens with an area.
