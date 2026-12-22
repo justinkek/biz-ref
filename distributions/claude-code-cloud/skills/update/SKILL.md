@@ -23,12 +23,6 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Claude Code, in the cloud
-
-
 Installed by the Cloud Session Install Script from
 🔗 [the install instructions](https://github.com/justinkek/biz-ref/blob/main/INSTALL.md), where the checkout lives at
 `/opt/biz-ref` inside the container.
@@ -55,7 +49,7 @@ disk are already the new ones, and an agent reads them there.
 
 ## Note
 
-Rendered from biz-ref 0.3.6. Say that version when asked which one is
+Rendered from biz-ref 0.3.7. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

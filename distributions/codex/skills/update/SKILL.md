@@ -23,12 +23,6 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Codex
-
-
     codex plugin marketplace upgrade biz-ref
     codex plugin add biz-ref@biz-ref
 
@@ -41,7 +35,7 @@ then Hooks, then Plugin in the desktop app. Then start again.
 
 ## Note
 
-Rendered from biz-ref 0.3.6. Say that version when asked which one is
+Rendered from biz-ref 0.3.7. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

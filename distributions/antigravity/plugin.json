@@ -1,6 +1,6 @@
 {
 	"name": "biz-ref",
-	"version": "0.3.6",
+	"version": "0.3.7",
 	"description": "One format for validation steps, and a guard that holds a write to it.",
 	"author": {
 		"name": "Justin Kek",
@@ -9,7 +9,7 @@
 	"license": "MIT",
 	"repository": "justinkek/biz-ref",
 	"ai-plugin-sdk": {
-		"version": "0.15.1"
+		"version": "0.15.6"
 	},
 	"ships": [
 		"rules"

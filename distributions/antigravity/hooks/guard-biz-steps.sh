@@ -54,29 +54,8 @@ bug_line=""
 bug_answered=0
 bug_depth=0
 after_bug=0
-
-# More than one When puts each Then under the When it answers, so the count
-# decides how deep a Then and its And sit.
-whens=0
-while IFS= read -r line; do
-  case "$line" in
-  *"- [ ] "*) ;;
-  *) continue ;;
-  esac
-  case "${line#*- \[ \] }" in
-  When*) whens=$((whens + 1)) ;;
-  esac
-done <<EOF
-$written
-EOF
-
-indented() {
-  case "$1" in
-  "	"*) return 0 ;;
-  "  "*) return 0 ;;
-  *) return 1 ;;
-  esac
-}
+# The level of the step above, and -1 where no example may follow.
+above=-1
 
 # How many levels a line is nested: a tab or two spaces is one level.
 depth_of() {
@@ -119,9 +98,9 @@ while IFS= read -r line; do
   depth="$(depth_of "$line")"
   case "$word" in
   Example)
-    # An example shows the Given it sits under, and nothing else.
-    [ "$clause" = "Given" ] && [ "$depth" -eq 1 ] ||
-      refuse "$line" "is an example, and (e.g. ...) nests one level directly under a Given"
+    # An example shows the step right above it, and nothing else.
+    [ "$above" -ge 0 ] && [ "$depth" -eq $((above + 1)) ] ||
+      refuse "$line" "is an example, and (e.g. ...) nests one level directly under the step it shows"
     case "$line" in
     *")") ;;
     *) refuse "$line" "opens with (e.g. and does not close with )" ;;
@@ -133,16 +112,11 @@ while IFS= read -r line; do
     fi
     ;;
   Then)
-    if [ "$whens" -gt 1 ]; then
-      [ "$depth" -eq 1 ] ||
-        refuse "$line" "sits at the top level, and with more than one When a Then is nested one level under the When it follows"
-    else
-      [ "$depth" -eq 0 ] ||
-        refuse "$line" "is nested, and with one When a Then sits at the same level as AaUser"
-    fi
+    [ "$depth" -eq 1 ] ||
+      refuse "$line" "is at the wrong level, and a Then is nested one level under the When it follows"
     ;;
   And)
-    if [ "$clause" = "Then" ] && [ "$whens" -gt 1 ]; then
+    if [ "$clause" = "Then" ]; then
       want=2
     else
       want=1
@@ -221,9 +195,25 @@ while IFS= read -r line; do
   # things to see from one thing with two parts.
   text="${line#*- \[ \] }"
   commas="${text//[^,]/}"
-  if [ "${#commas}" -ge 2 ] || { [ "${#commas}" -eq 1 ] && [[ "$text" == *", "*" and "* ]]; }; then
+  if [ "$word" = "Example" ]; then
+    :
+  elif [ "${#commas}" -ge 2 ] || { [ "${#commas}" -eq 1 ] && [[ "$text" == *", "*" and "* ]]; }; then
     refuse "$line" "joins three or more items in a list, and a line holds one requirement, so each is an And of its own"
   fi
+
+  # An example sits on a line of its own, so the step reads as the requirement.
+  if [ "$word" != "Example" ]; then
+    case "$text" in
+    *" such as "* | *" for example"* | *"e.g."*)
+      refuse "$line" "holds an example, and an example is a step of its own, (e.g. ...), one level under this one"
+      ;;
+    esac
+  fi
+
+  case "$word" in
+  Example | AaUser) above=-1 ;;
+  *) above="$depth" ;;
+  esac
 
   # A Then, and an And under one, is a yes or no two people answer alike.
   case "$word" in
