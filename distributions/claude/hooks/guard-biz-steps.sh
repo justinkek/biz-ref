@@ -99,6 +99,7 @@ keyword_of() {
   Then*) printf 'Then' ;;
   And*) printf 'And' ;;
   "Instead of"*) printf 'Instead of' ;;
+  "(e.g."*) printf 'Example' ;;
   *) printf '' ;;
   esac
 }
@@ -111,12 +112,21 @@ while IFS= read -r line; do
 
   word="$(keyword_of "$line")"
   if [ -z "$word" ]; then
-    refuse "$line" "opens on none of AaUser, Given, When, Then, And or Instead of"
+    refuse "$line" "opens on none of AaUser, Given, When, Then, And, Instead of or (e.g. ...)"
     continue
   fi
 
   depth="$(depth_of "$line")"
   case "$word" in
+  Example)
+    # An example shows the Given it sits under, and nothing else.
+    [ "$clause" = "Given" ] && [ "$depth" -eq 1 ] ||
+      refuse "$line" "is an example, and (e.g. ...) nests one level directly under a Given"
+    case "$line" in
+    *")") ;;
+    *) refuse "$line" "opens with (e.g. and does not close with )" ;;
+    esac
+    ;;
   AaUser | Given | When)
     if [ "$depth" -ne 0 ]; then
       refuse "$line" "is nested, and ${word} sits at the same level as AaUser"

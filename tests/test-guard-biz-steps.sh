@@ -176,6 +176,43 @@ assert_allows "one requirement to each And" '- [ ] AaUser
 	- [ ] And each card shows the price
 	- [ ] And each card shows the renewal date'
 
+printf "\nTest group: an example under a Given\n"
+
+assert_allows "an example nested under a Given" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+	- [ ] (e.g. the onboarding page, written again)
+- [ ] When I open the page
+- [ ] Then I see the summary first'
+
+assert_allows "a Given with no example" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+- [ ] When I open the page
+- [ ] Then I see the summary first'
+
+assert_refuses "an example under a When" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+- [ ] When I open the page
+	- [ ] (e.g. the onboarding page)
+- [ ] Then I see the summary first'
+
+assert_refuses "an example under a Then" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+- [ ] When I open the page
+- [ ] Then I see the summary first
+	- [ ] (e.g. the onboarding page)'
+
+assert_refuses "an example that does not close" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+	- [ ] (e.g. the onboarding page, written again
+- [ ] When I open the page
+- [ ] Then I see the summary first'
+
+assert_refuses "an example at the top level" '- [ ] AaUser
+- [ ] Given a page whose summary is written in this format
+- [ ] (e.g. the onboarding page)
+- [ ] When I open the page
+- [ ] Then I see the summary first'
+
 printf "\nTest group: the first person\n"
 
 assert_refuses "a clause naming the user" '- [ ] AaUser
