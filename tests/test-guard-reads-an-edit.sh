@@ -26,11 +26,11 @@ refusal_for() {
 TWO_SCENARIOS='- [ ] AaUser
 - [ ] Given I am on the sign-in screen
 - [ ] When I scan the QR code with my phone
-- [ ] Then the TV transitions to the home screen
+	- [ ] Then the TV transitions to the home screen
 - [ ] AaUser
 - [ ] Given I am signed out
 - [ ] When I open the dashboard
-- [ ] Then I see the sign-in page'
+	- [ ] Then I see the sign-in page'
 
 through_page="$(jq --null-input --arg content "$TWO_SCENARIOS" \
   '{tool_name:"write_to_file",tool_input:{TargetFile:"/steps.md",CodeContent:$content}}' |

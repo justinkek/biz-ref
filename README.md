@@ -15,7 +15,7 @@
 | `rules/biz-ref.md`         | session start             | points the session at `rules/biz-steps.md`, by its installed path |
 | `hooks/guard-biz-steps.sh` | before an edit or a write | denies a write whose steps break the format                       |
 
-The guard checks what a machine can check: one scenario to a piece of work, the order of the Given, When and Then clauses, what sits at the top level and what is nested under it (with more than one `When`, each `Then` nests under its `When`), `AaUser` on its own line, the first person, a defect's `**(bug)**` on a `Then` (plain `(bug)` on older pages passes too) and answered by an `Instead of ... **(fix)**` right after it at the same level, a judgement word where a yes or no belongs, and a `## User Story`, `## Risks`, `## Complexity` or `## Implementation Notes` heading written beside the steps. Everything else stays a rule in the file.
+The guard checks what a machine can check: one scenario to a piece of work, the order of the Given, When and Then clauses, what sits at the top level and what is nested under it (each `Then` nests under its `When`), `AaUser` on its own line, the first person, a defect's `**(bug)**` on a `Then` (plain `(bug)` on older pages passes too) and answered by an `Instead of ... **(fix)**` right after it at the same level, a judgement word where a yes or no belongs, and a `## User Story`, `## Risks`, `## Complexity` or `## Implementation Notes` heading written beside the steps. Everything else stays a rule in the file.
 
 ## 3. Install
 
