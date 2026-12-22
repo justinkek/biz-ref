@@ -21,9 +21,9 @@ Never add `## User Story`, `## Risks`, `## Complexity`,
 summary and the steps carry what it is accepted against, so a user story
 adds nothing to them.
 
-One scenario, as a checklist. `AaUser` on its own line, then `Given`, `When`
-and `Then` at the same level as `AaUser`, and an `And` nested one level under
-the clause it belongs to:
+One scenario, as a checklist. With one `When`, `AaUser` on its own line, then
+`Given`, `When` and `Then` at the same level as `AaUser`, and an `And` nested
+one level under the clause it belongs to:
 
 ```
 - [ ] AaUser
@@ -34,17 +34,18 @@ the clause it belongs to:
 ```
 
 With more than one `When`, each `Then` is nested one level under the `When` it
-answers, and an `And` one level under its `Then`, so it reads which action each
-outcome belongs to:
+follows, and its `And` one level under that `Then`, so it reads which action
+each outcome belongs to. A `Then` at the top level is refused here, and a nested
+`Then` is refused when there is one `When`:
 
 ```
 - [ ] AaUser
-- [ ] Given I have a paused subscription
-- [ ] When I resume it
-	- [ ] Then I see it under Active
-		- [ ] And I see its next renewal date
-- [ ] When I pause it again
-	- [ ] Then I see it under Paused
+- [ ] Given I have a new note
+- [ ] When I write its summary
+	- [ ] Then I see the summary first
+- [ ] When I write its body
+	- [ ] Then the note reads Summary, then Body
+		- [ ] And a heading shows only when it has text
 ```
 
 The first person throughout: `I open`, not `the user opens`.
@@ -54,19 +55,23 @@ The first person throughout: `I open`, not `the user opens`.
 The heading is `## Replication/Validation Steps`, and under it sits one
 scenario that reproduces the defect and states the fix. The same shape, with
 two additions: the `Then` carries a bold `**(bug)**` and states
-what happens today, and an `Instead of` nested under it carries a bold `**(fix)**` and
-states what should happen:
+what happens today, and an `Instead of` right after it, at the same level as
+that `Then` and after any `And` under it, carries a bold `**(fix)**` and states
+what should happen:
 
 ```
 - [ ] AaUser
-- [ ] Given I am on the settings page
-- [ ] When I tap the save button
-- [ ] Then the app crashes **(bug)**
-	- [ ] Instead of saving my changes and showing a confirmation **(fix)**
+- [ ] Given a note that holds a fenced code block
+- [ ] When I select that text and comment on it
+- [ ] Then the comment is saved with the text it is on **(bug)**
+	- [ ] And the text in the code block shows no highlight
+- [ ] Instead of the same highlight a comment on plain text shows **(fix)**
 ```
 
 `**(bug)**` goes on the `Then` and nowhere else, and an `Instead of` is only ever
-nested under a `Then` that carries it. Everything below about the golden path
+written right after a `Then` that carries it, never nested under it. With more
+than one `When`, the bug `Then` and its `Instead of` both sit one level under
+their `When`. Everything below about the golden path
 and about what a clause may name holds for a defect too.
 
 ## Work with no user-facing outcome
@@ -204,11 +209,11 @@ are silent on is still not made unasked.
 2. One scenario, on the golden path, in the first person, with `AaUser` on its
    own line.
 3. No clause names anything from the list above. Read each one against it.
-4. A defect's `Then` carries `**(bug)**`, with an `Instead of ... **(fix)**` nested
-   under it.
+4. A defect's `Then` carries `**(bug)**`, with an `Instead of ... **(fix)**` right
+   after it and its `And`s, at the same level.
 5. An expected outcome says what the time should produce, not how.
-6. With more than one `When`, every `Then` is nested under its own. With one
-   `When`, the `Then` stays level with it.
+6. With more than one `When`, every `Then` is nested under its own, and its `And`
+   one level under that. With one `When`, the `Then` stays level with it.
 7. Every `When` is something a person can do on a surface they reach. A
    command only an agent runs fails this, whether or not it names anything
    from the list above.
