@@ -21,16 +21,16 @@ Never add `## User Story`, `## Risks`, `## Complexity`,
 summary and the steps carry what it is accepted against, so a user story
 adds nothing to them.
 
-One scenario, as a checklist. `AaUser` sits on its own line, with `Given` and `When` at the same level. Each `Then` is nested one level under the `When` it follows, and an `And` one level under the clause it belongs to. The shape is the same for one `When` or several, so it always reads which action each outcome belongs to:
+One scenario, as a checklist. `AaUser` sits on its own line, with `Given`, `When` and `Then` at the same level. A `Then` comes right after the `When` it belongs to, and is never nested under it. An `And` is nested one level under the clause it belongs to. The shape is the same for one `When` or several:
 
 ```
 - [ ] AaUser
 - [ ] Given I have a new note
 - [ ] When I write its summary
-	- [ ] Then I see the summary first
+- [ ] Then I see the summary first
 - [ ] When I write its body
-	- [ ] Then the note reads Summary, then Body
-		- [ ] And a heading shows only when it has text
+- [ ] Then the note reads Summary, then Body
+	- [ ] And a heading shows only when it has text
 ```
 
 The first person throughout: `I open`, not `the user opens`.
@@ -48,13 +48,13 @@ what should happen:
 - [ ] AaUser
 - [ ] Given a note that holds a fenced code block
 - [ ] When I select that text and comment on it
-	- [ ] Then the comment is saved with the text it is on **(bug)**
-		- [ ] And the text in the code block shows no highlight
-	- [ ] Instead of the same highlight a comment on plain text shows **(fix)**
+- [ ] Then the comment is saved with the text it is on **(bug)**
+	- [ ] And the text in the code block shows no highlight
+- [ ] Instead of the same highlight a comment on plain text shows **(fix)**
 ```
 
 `**(bug)**` goes on the `Then` and nowhere else, and an `Instead of` is only ever
-written right after a `Then` that carries it, never nested under it. Both sit one level under their `When`. Everything below about the golden path
+written right after a `Then` that carries it, never nested under it. Both sit level with their `When`. Everything below about the golden path
 and about what a clause may name holds for a defect too.
 
 ## Work with no user-facing outcome
@@ -83,15 +83,15 @@ Wrong - three journeys on one piece of work:
 - [ ] AaUser
 - [ ] Given the sign-in screen is showing a QR code
 - [ ] When I scan it with my phone
-	- [ ] Then the TV transitions to the home screen
+- [ ] Then the TV transitions to the home screen
 - [ ] AaUser
 - [ ] Given I pressed "Trouble signing in?"
 - [ ] When I reach the fallback sign-in screen
-	- [ ] Then I see a user code and instructions
+- [ ] Then I see a user code and instructions
 - [ ] AaUser
 - [ ] Given the fallback screen is showing a user code
 - [ ] When I enter the code on the website
-	- [ ] Then the TV transitions to the home screen
+- [ ] Then the TV transitions to the home screen
 ```
 
 Right - the golden path, with the fallback split out:
@@ -100,7 +100,7 @@ Right - the golden path, with the fallback split out:
 - [ ] AaUser
 - [ ] Given I am on the sign-in screen
 - [ ] When I scan the QR code with my phone
-	- [ ] Then the TV transitions to the home screen
+- [ ] Then the TV transitions to the home screen
 ```
 
 Where the subject is two-sided by nature - create and delete, open and
@@ -113,18 +113,18 @@ Each line holds one requirement. A line that joins several - a list such as "A, 
 Wrong:
 
 ```
-	- [ ] Then I see a summary of the note
-		- [ ] And it names the value for the user and for the business, the budget and what is out of scope
+- [ ] Then I see a summary of the note
+	- [ ] And it names the value for the user and for the business, the budget and what is out of scope
 ```
 
 Right:
 
 ```
-	- [ ] Then I see a summary of the note
-		- [ ] And it names the value and target for the user
-		- [ ] And it names the value and target for the business
-		- [ ] And it names the budget
-		- [ ] And it names what is out of scope
+- [ ] Then I see a summary of the note
+	- [ ] And it names the value and target for the user
+	- [ ] And it names the value and target for the business
+	- [ ] And it names the budget
+	- [ ] And it names what is out of scope
 ```
 
 ## A step states the requirement, an example shows it
@@ -145,7 +145,7 @@ Right:
 	- [ ] (e.g. the onboarding page, written again)
 - [ ] When its summary joins three requirements in one line
 	- [ ] (e.g. the budget, the target and what is out of scope)
-	- [ ] Then I see the line it is refused for
+- [ ] Then I see the line it is refused for
 ```
 
 ## What a person sees, never how it is built
@@ -158,7 +158,7 @@ Wrong:
 - [ ] AaUser
 - [ ] Given I have set region filters in the config
 - [ ] When the system calls the ListFoundationModels API
-	- [ ] Then it filters results by the configured region and returns matching models
+- [ ] Then it filters results by the configured region and returns matching models
 ```
 
 Right:
@@ -167,7 +167,7 @@ Right:
 - [ ] AaUser
 - [ ] Given I have set region filters
 - [ ] When I open the model selection page
-	- [ ] Then I see only models available in the configured region
+- [ ] Then I see only models available in the configured region
 ```
 
 None of these belongs in a clause:
@@ -237,8 +237,8 @@ are silent on is still not made unasked.
 4. A defect's `Then` carries `**(bug)**`, with an `Instead of ... **(fix)**` right
    after it and its `And`s, at the same level.
 5. An expected outcome says what the time should produce, not how.
-6. Every `Then` is nested one level under its `When`, and its `And` one level
-   under that.
+6. Every `Then` is level with the `When` it follows, and its `And` one level
+   under it.
 7. Every `When` is something a person can do on a surface they reach. A
    command only an agent runs fails this, whether or not it names anything
    from the list above.

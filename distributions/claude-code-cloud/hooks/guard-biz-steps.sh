@@ -106,22 +106,13 @@ while IFS= read -r line; do
     *) refuse "$line" "opens with (e.g. and does not close with )" ;;
     esac
     ;;
-  AaUser | Given | When)
+  AaUser | Given | When | Then)
     if [ "$depth" -ne 0 ]; then
       refuse "$line" "is nested, and ${word} sits at the same level as AaUser"
     fi
     ;;
-  Then)
-    [ "$depth" -eq 1 ] ||
-      refuse "$line" "is at the wrong level, and a Then is nested one level under the When it follows"
-    ;;
   And)
-    if [ "$clause" = "Then" ]; then
-      want=2
-    else
-      want=1
-    fi
-    [ "$depth" -eq "$want" ] ||
+    [ "$depth" -eq 1 ] ||
       refuse "$line" "is at the wrong level, and And sits one level under the clause it extends"
     ;;
   esac
