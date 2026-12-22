@@ -148,6 +148,34 @@ assert_refuses "a nested Then with one When" '- [ ] AaUser
 - [ ] When I open the dashboard
 	- [ ] Then I see a summary card for each subscription'
 
+printf "\nTest group: one requirement to a line\n"
+
+assert_refuses "a comma-separated list with an and" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card
+	- [ ] And each card shows the name, the price and the renewal date'
+
+assert_refuses "a comma-separated list with no and" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card
+	- [ ] And each card shows the name, the price, the renewal date'
+
+assert_allows "a plain and between two things" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card
+	- [ ] And each card shows the name and the price'
+
+assert_allows "one requirement to each And" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card
+	- [ ] And each card shows the name
+	- [ ] And each card shows the price
+	- [ ] And each card shows the renewal date'
+
 printf "\nTest group: the first person\n"
 
 assert_refuses "a clause naming the user" '- [ ] AaUser

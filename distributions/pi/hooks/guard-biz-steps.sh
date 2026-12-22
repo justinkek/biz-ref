@@ -206,6 +206,15 @@ while IFS= read -r line; do
     after_bug=0
   fi
 
+  # A line holds one requirement, so a list of three or more is split into one
+  # And each. A plain "and" is left alone, since a machine cannot tell two
+  # things to see from one thing with two parts.
+  text="${line#*- \[ \] }"
+  commas="${text//[^,]/}"
+  if [ "${#commas}" -ge 2 ] || { [ "${#commas}" -eq 1 ] && [[ "$text" == *", "*" and "* ]]; }; then
+    refuse "$line" "joins three or more items in a list, and a line holds one requirement, so each is an And of its own"
+  fi
+
   # A Then, and an And under one, is a yes or no two people answer alike.
   case "$word" in
   Then | And | "Instead of")
