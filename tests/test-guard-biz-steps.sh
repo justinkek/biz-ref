@@ -58,19 +58,41 @@ DEFECT='- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
 - [ ] Then the app crashes **(bug)**
-	- [ ] Instead of saving my changes and showing a confirmation **(fix)**'
+- [ ] Instead of saving my changes and showing a confirmation **(fix)**'
 
 DEFECT_PLAIN='- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
 - [ ] Then the app crashes (bug)
-	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+- [ ] Instead of saving my changes and showing a confirmation (fix)'
+
+MULTI='- [ ] AaUser
+- [ ] Given I have a new note
+- [ ] When I write its summary
+	- [ ] Then I see the summary first
+- [ ] When I write its body
+	- [ ] Then the note reads Summary, then Body
+		- [ ] And a heading shows only when it has text'
 
 printf "Test group: a scenario in the format passes\n"
 
 assert_allows "the golden path" "$GOLDEN"
-assert_allows "a defect, with its fix nested under the bug, both in bold" "$DEFECT"
+assert_allows "a defect, with its fix right after the bug, both in bold" "$DEFECT"
 assert_allows "a defect with the plain marks older pages carry" "$DEFECT_PLAIN"
+assert_allows "a defect with an And under its bug, the fix after it" '- [ ] AaUser
+- [ ] Given a note that holds a fenced code block
+- [ ] When I select that text and comment on it
+- [ ] Then the comment is saved with the text it is on **(bug)**
+	- [ ] And the text in the code block shows no highlight
+- [ ] Instead of the same highlight a comment on plain text shows **(fix)**'
+assert_allows "two Whens, each Then nested under its When, an And under its Then" "$MULTI"
+assert_allows "two Whens and a defect, the fix level with its bug" '- [ ] AaUser
+- [ ] Given I have a new note
+- [ ] When I write its summary
+	- [ ] Then I see the summary last **(bug)**
+	- [ ] Instead of the summary first **(fix)**
+- [ ] When I write its body
+	- [ ] Then the note reads Summary, then Body'
 assert_allows "prose carrying no steps" "Some notes about the work, naming no scenario."
 
 printf "\nTest group: one scenario to a piece of work\n"
@@ -103,6 +125,28 @@ assert_refuses "a checklist line opening on none of the keywords" '- [ ] AaUser
 - [ ] Given I have active subscriptions
 - [ ] Open the dashboard
 - [ ] Then I see a summary card'
+
+printf "\nTest group: a Then nests under its When only when there are several\n"
+
+assert_refuses "a top-level Then with two Whens" '- [ ] AaUser
+- [ ] Given I have a new note
+- [ ] When I write its summary
+- [ ] Then I see the summary first
+- [ ] When I write its body
+	- [ ] Then the note reads Summary, then Body'
+
+assert_refuses "an And level with its Then under two Whens" '- [ ] AaUser
+- [ ] Given I have a new note
+- [ ] When I write its summary
+	- [ ] Then I see the summary first
+	- [ ] And I see no other heading
+- [ ] When I write its body
+	- [ ] Then the note reads Summary, then Body'
+
+assert_refuses "a nested Then with one When" '- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+	- [ ] Then I see a summary card for each subscription'
 
 printf "\nTest group: the first person\n"
 
@@ -138,32 +182,38 @@ assert_refuses "a bold (bug) on a clause that is not a Then" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button **(bug)**
 - [ ] Then the app crashes **(bug)**
-	- [ ] Instead of saving my changes **(fix)**'
+- [ ] Instead of saving my changes **(fix)**'
 
 assert_refuses "an Instead of that is not marked (fix)" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
 - [ ] Then the app crashes (bug)
-	- [ ] Instead of saving my changes'
+- [ ] Instead of saving my changes'
 
-assert_refuses "an Instead of under a Then that is not marked (bug)" '- [ ] AaUser
+assert_refuses "an Instead of nested under the bug Then" '- [ ] AaUser
+- [ ] Given I am on the settings page
+- [ ] When I tap the save button
+- [ ] Then the app crashes **(bug)**
+	- [ ] Instead of saving my changes and showing a confirmation **(fix)**'
+
+assert_refuses "an Instead of after a Then that is not marked (bug)" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
 - [ ] Then the app crashes
-	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+- [ ] Instead of saving my changes and showing a confirmation (fix)'
 
-assert_refuses "an Instead of under a When" '- [ ] AaUser
+assert_refuses "an Instead of that does not follow the bug Then" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button
-	- [ ] Instead of the cancel button (fix)
+- [ ] Instead of the cancel button (fix)
 - [ ] Then the app crashes (bug)
-	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+- [ ] Instead of saving my changes and showing a confirmation (fix)'
 
 assert_refuses "a (bug) on a clause that is not a Then" '- [ ] AaUser
 - [ ] Given I am on the settings page
 - [ ] When I tap the save button (bug)
 - [ ] Then the app crashes (bug)
-	- [ ] Instead of saving my changes and showing a confirmation (fix)'
+- [ ] Instead of saving my changes and showing a confirmation (fix)'
 
 printf "\nTest group: the actor sits on its own line\n"
 
