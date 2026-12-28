@@ -25,6 +25,11 @@ refuse() {
 # same screen would not answer the same way.
 JUDGEMENT='clearly|nicely|properly|correctly|easily|intuitively|seamlessly|appropriately|gracefully'
 
+# Whether a line is a plain bullet that opens on one of the words a step opens
+# on. The actor stands alone, so a list of titles is not read as steps.
+plain_step='^[[:space:]]*[-*] (AaUser[[:space:]]*$|(Given|When|Then|And|Instead of) |\(e\.g\.)'
+plain_actor='^[[:space:]]*[-*] AaUser[[:space:]]*$'
+
 # A write is validation steps when it carries the actor line or a Given clause.
 # Anything else is prose, and the guard says nothing about it.
 is_steps=0
@@ -32,6 +37,7 @@ while IFS= read -r line; do
   case "$line" in
   *"- [ ] AaUser"* | *"- [ ] Given "*) is_steps=1; break ;;
   esac
+  [[ "$line" =~ $plain_actor ]] && { is_steps=1; break; }
 done <<EOF
 $written
 EOF
@@ -47,6 +53,33 @@ while IFS= read -r line; do
 done <<EOF
 $written
 EOF
+
+# Every step is a checkbox. A plain bullet is a step from the actor line to the
+# next heading or fold, code blocks left out, and is read below as if it had its
+# checkbox, so one refusal names everything there is to fix.
+boxed=""
+in_steps=0
+in_code=0
+while IFS= read -r line; do
+  case "$line" in
+  *"- [ ] AaUser"* | *"- [x] AaUser"*) in_steps=1 ;;
+  *'```'*) in_code=$((1 - in_code)) ;;
+  "#"* | *"<details"*) [ "$in_code" -eq 1 ] || in_steps=0 ;;
+  esac
+  if [ "$in_code" -eq 0 ]; then
+    [[ "$line" =~ $plain_actor ]] && in_steps=1
+    if [ "$in_steps" -eq 1 ] && [[ "$line" =~ $plain_step ]]; then
+      refuse "$line" "has no checkbox, and every step is one, written - [ ]"
+      indent="${line%%[-*] *}"
+      line="${indent}- [ ] ${line#"$indent"??}"
+    fi
+  fi
+  boxed="${boxed}${line}
+"
+done <<EOF
+$written
+EOF
+written="$boxed"
 
 actors=0
 clause=""

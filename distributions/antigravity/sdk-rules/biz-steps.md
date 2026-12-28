@@ -33,6 +33,9 @@ One scenario, as a checklist. `AaUser` sits on its own line, with `Given`, `When
 	- [ ] And a heading shows only when it has text
 ```
 
+Every line is a checkbox, `- [ ]`, the nested ones too, so each step is
+ticked on its own.
+
 The first person throughout: `I open`, not `the user opens`.
 
 ## A defect
