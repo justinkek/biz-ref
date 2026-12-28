@@ -126,6 +126,66 @@ assert_refuses "a checklist line opening on none of the keywords" '- [ ] AaUser
 - [ ] Open the dashboard
 - [ ] Then I see a summary card'
 
+printf "\nTest group: every step is a checkbox\n"
+
+refusal() { verdict "$1" | jq --raw-output '.hookSpecificOutput.permissionDecisionReason // empty'; }
+
+PLAIN_UNDER_ACTOR='- [ ] AaUser
+  - Given I have active subscriptions
+  - When I open the dashboard
+  - Then I see a summary card
+    - And each card shows the renewal date'
+assert_refuses "plain bullets under an actor that has its checkbox" "$PLAIN_UNDER_ACTOR"
+said="$(refusal "$PLAIN_UNDER_ACTOR")"
+named=0
+for word in Given When Then And; do
+  printf '%s' "$said" | grep --quiet --extended-regexp -e "^  - +- $word " && named=$((named + 1))
+done
+if [ "$named" -eq 4 ]; then
+  printf "  OK  the refusal names each of the four\n"
+  pass=$((pass + 1))
+else
+  printf "  KO  the refusal names %s of the four: %s\n" "$named" "$said"
+  fail=$((fail + 1))
+fi
+
+assert_refuses "steps with no checkbox at all" "${GOLDEN//- \[ \] /- }"
+assert_refuses "steps with stars for bullets" "${GOLDEN//- \[ \] /* }"
+
+ONE_PLAIN='- [ ] AaUser
+- [ ] Given I have active subscriptions
+- [ ] When I open the dashboard
+- [ ] Then I see a summary card
+	- And each card shows the renewal date'
+said="$(refusal "$ONE_PLAIN")"
+if [ "$(printf '%s' "$said" | grep --count "no checkbox")" -eq 1 ] && [ "$(printf '%s' "$said" | grep --count '^  - ')" -eq 1 ]; then
+  printf "  OK  one plain And is refused, and it alone\n"
+  pass=$((pass + 1))
+else
+  printf "  KO  one plain And is refused, and it alone: %s\n" "$said"
+  fail=$((fail + 1))
+fi
+
+assert_allows "steps already ticked" "${GOLDEN//- \[ \] /- [x] }"
+assert_allows "a plain bullet in a fold under the steps" "$GOLDEN
+
+<details>
+<summary>Details</summary>
+	- When the page is slow, the cards load one by one
+</details>"
+assert_allows "a plain bullet under the next heading" "$GOLDEN
+
+## Notes
+
+- Given the time left, the filter waits"
+assert_allows "a sketch of steps in a code block" "$GOLDEN
+
+\`\`\`
+- Given I open a lesson
+\`\`\`"
+assert_allows "a list of titles that name the actor" "- AaUser, on the View menu, I can fold columns
+- AaUser, on the dashboard, I can filter cards"
+
 printf "\nTest group: a Then is always level with its When\n"
 
 assert_allows "a Then after a When that has an example" '- [ ] AaUser
@@ -366,6 +426,7 @@ assert_refuses "a Then settled by a judgement" '- [ ] AaUser
 printf "\nTest group: the guard states none of the rules itself\n"
 
 assert_names "the rules carry the actor line" "$RULES" '- [ ] AaUser'
+assert_names "the rules say every line is a checkbox" "$RULES" 'Every line is a checkbox'
 assert_names "the rules carry the heading" "$RULES" '## Validation Steps'
 assert_names "the rules carry a defect's heading" "$RULES" '## Replication/Validation Steps'
 assert_names "the rules carry the heading for work boxed by its duration" "$RULES" '## Expected Outcome'
